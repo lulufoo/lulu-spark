@@ -247,10 +247,16 @@ pub fn shared() -> &'static Auth {
     AUTH.get_or_init(Auth::new)
 }
 
+/// Reported lifetime of an access token. The Host ticket stays valid until it is
+/// rotated. WorkBuddy stores `expiresAt = now + (expires_in ?? 0)` and will not
+/// send a Bearer that is already expired and has no refresh token.
+pub const ACCESS_TOKEN_TTL_SECS: i64 = 60 * 60 * 24 * 30;
+
 pub fn token_body(grant: &TokenGrant) -> Value {
     json!({
         "access_token": grant.access_token,
         "token_type": grant.token_type,
+        "expires_in": ACCESS_TOKEN_TTL_SECS,
     })
 }
 

@@ -14,6 +14,8 @@ fn reset_slots() {
     revoke_for_slot(Slot::Codex).expect("revoke codex");
     revoke_for_slot(Slot::Claude).expect("revoke claude");
     revoke_for_slot(Slot::Zcode).expect("revoke zcode");
+    revoke_for_slot(Slot::Workbuddy).expect("revoke workbuddy");
+    revoke_for_slot(Slot::Doubao).expect("revoke doubao");
     revoke_for_slot(Slot::Spark).expect("revoke spark");
 }
 
@@ -337,17 +339,25 @@ fn issue_and_rotate_take_channel_and_keep_slots_independent() {
         let codex = super::issue_cursor_ide_ticket("codex".into()).expect("codex");
         let claude = super::issue_cursor_ide_ticket("claude".into()).expect("claude");
         let zcode = super::issue_cursor_ide_ticket("zcode".into()).expect("zcode");
+        let workbuddy = super::issue_cursor_ide_ticket("workbuddy".into()).expect("workbuddy");
+        let doubao = super::issue_cursor_ide_ticket("doubao".into()).expect("doubao");
         let cursor_h = assert_ticket_body(&cursor);
         let codex_h = assert_ticket_body(&codex);
         let claude_h = assert_ticket_body(&claude);
         let zcode_h = assert_ticket_body(&zcode);
+        let workbuddy_h = assert_ticket_body(&workbuddy);
+        let doubao_h = assert_ticket_body(&doubao);
         assert_ne!(cursor_h, codex_h);
         assert_ne!(cursor_h, claude_h);
         assert_ne!(cursor_h, zcode_h);
+        assert_ne!(cursor_h, workbuddy_h);
+        assert_ne!(workbuddy_h, doubao_h);
         verify_for_slot(Slot::CursorIde, TicketHandle::from_secret(cursor_h)).expect("cursor");
         verify_for_slot(Slot::Codex, TicketHandle::from_secret(codex_h)).expect("codex");
         verify_for_slot(Slot::Claude, TicketHandle::from_secret(claude_h)).expect("claude");
         verify_for_slot(Slot::Zcode, TicketHandle::from_secret(zcode_h)).expect("zcode");
+        verify_for_slot(Slot::Workbuddy, TicketHandle::from_secret(workbuddy_h)).expect("workbuddy");
+        verify_for_slot(Slot::Doubao, TicketHandle::from_secret(doubao_h)).expect("doubao");
 
         assert_eq!(
             super::issue_cursor_ide_ticket("spark".into()).expect_err("spark"),

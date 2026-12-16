@@ -183,6 +183,7 @@ fn cursor_register_consent_token_then_mcp_request_is_accepted() {
     assert_eq!(token.status().as_u16(), 200);
     let body: Value = token.json().expect("token json");
     assert_eq!(body["token_type"], "Bearer");
+    assert_eq!(body["expires_in"], crate::services::auth::ACCESS_TOKEN_TTL_SECS);
     assert!(body.get("refresh_token").is_none(), "{body}");
     let secret = body["access_token"].as_str().expect("access_token");
 

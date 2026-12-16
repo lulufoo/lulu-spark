@@ -9,12 +9,15 @@ export function McpChannelToolsHost() {
           <option value="codex">/mcp/codex</option>
           <option value="claude">/mcp/claude</option>
           <option value="zcode">/mcp/zcode</option>
+          <option value="workbuddy">/mcp/workbuddy</option>
+          <option value="doubao">/mcp/doubao</option>
           <option value="mobile">/mcp/mobile</option>
         </select>
         <span className="settings-field-hint">
           Only checked tools appear in tools/list and are allowed on call_tool for that door.
           Changes apply immediately. create_doc and update_doc on /mcp/spark, /mcp/cursor,
-          /mcp/codex, /mcp/claude, and /mcp/zcode take a Host file path; on /mcp/mobile they take
+          /mcp/codex, /mcp/claude, /mcp/zcode, /mcp/workbuddy, and /mcp/doubao take a Host file
+          path; on /mcp/mobile they take
           Markdown content.
         </span>
       </div>

@@ -30,6 +30,8 @@ fn missing_file_enables_every_tool_the_channel_exposes() {
         assert!(is_enabled(channel, "create_doc"), "{channel} create_doc");
         assert!(is_enabled(channel, "update_doc"), "{channel} update_doc");
     }
+    assert_eq!(enabled_names("workbuddy"), enabled_names("cursor"));
+    assert_eq!(enabled_names("doubao"), enabled_names("codex"));
     assert!(enabled_names("not-a-channel").is_empty());
     assert!(!is_enabled("not-a-channel", "create_doc"));
 }
@@ -41,9 +43,10 @@ fn load_migrates_content_tools_to_file_tools_on_desktop_channels_only() {
         "docs": ["list_projects", "get_doc_content"]
     });
     write_channels(serde_json::json!({
-        "spark": saved, "cursor": saved, "codex": saved, "claude": saved, "zcode": saved, "mobile": saved
+        "spark": saved, "cursor": saved, "codex": saved, "claude": saved, "zcode": saved,
+        "workbuddy": saved, "doubao": saved, "mobile": saved
     }));
-    for channel in ["spark", "cursor", "codex", "claude", "zcode"] {
+    for channel in ["spark", "cursor", "codex", "claude", "zcode", "workbuddy", "doubao"] {
         assert!(is_enabled(channel, "get_doc_file"), "{channel} get_doc_file");
         assert!(!is_enabled(channel, "get_doc_content"), "{channel} get_doc_content");
     }

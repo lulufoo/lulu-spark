@@ -8,6 +8,8 @@ const SLOT_CURSOR_IDE: &str = "cursor_ide";
 const SLOT_CODEX: &str = "codex";
 const SLOT_CLAUDE: &str = "claude";
 const SLOT_ZCODE: &str = "zcode";
+const SLOT_WORKBUDDY: &str = "workbuddy";
+const SLOT_DOUBAO: &str = "doubao";
 
 #[derive(Debug)]
 pub enum SecretError {
@@ -77,6 +79,10 @@ pub struct McpOauthSecrets {
     pub claude: Option<SlotTicket>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub zcode: Option<SlotTicket>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub workbuddy: Option<SlotTicket>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub doubao: Option<SlotTicket>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -131,6 +137,8 @@ impl Vault {
             && self.mcp_slot(SLOT_CODEX).is_none()
             && self.mcp_slot(SLOT_CLAUDE).is_none()
             && self.mcp_slot(SLOT_ZCODE).is_none()
+            && self.mcp_slot(SLOT_WORKBUDDY).is_none()
+            && self.mcp_slot(SLOT_DOUBAO).is_none()
             && self.devices().is_empty()
             && self.auth_session().is_none()
             && self.board_pat().is_none()
@@ -212,6 +220,8 @@ impl Vault {
             SLOT_CODEX => mcp.codex.as_ref(),
             SLOT_CLAUDE => mcp.claude.as_ref(),
             SLOT_ZCODE => mcp.zcode.as_ref(),
+            SLOT_WORKBUDDY => mcp.workbuddy.as_ref(),
+            SLOT_DOUBAO => mcp.doubao.as_ref(),
             _ => None,
         }
     }
@@ -227,6 +237,8 @@ impl Vault {
             SLOT_CODEX => mcp.codex = ticket,
             SLOT_CLAUDE => mcp.claude = ticket,
             SLOT_ZCODE => mcp.zcode = ticket,
+            SLOT_WORKBUDDY => mcp.workbuddy = ticket,
+            SLOT_DOUBAO => mcp.doubao = ticket,
             _ => {}
         }
         if mcp_oauth_empty(mcp) {
@@ -281,4 +293,6 @@ fn mcp_oauth_empty(mcp: &McpOauthSecrets) -> bool {
         && mcp.codex.is_none()
         && mcp.claude.is_none()
         && mcp.zcode.is_none()
+        && mcp.workbuddy.is_none()
+        && mcp.doubao.is_none()
 }

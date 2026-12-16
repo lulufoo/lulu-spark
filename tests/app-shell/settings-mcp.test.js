@@ -223,7 +223,11 @@ describe('Settings MCP panel markup', () => {
     expect(indexHtml).toMatch(/value="codex">Codex</);
     expect(indexHtml).toMatch(/value="claude">Claude</);
     expect(indexHtml).toMatch(/value="zcode">ZCode</);
+    expect(indexHtml).toMatch(/value="workbuddy">WorkBuddy</);
+    expect(indexHtml).toMatch(/value="doubao">Doubao</);
     expect(indexHtml).toMatch(/value="zcode">\/mcp\/zcode</);
+    expect(indexHtml).toMatch(/value="workbuddy">\/mcp\/workbuddy</);
+    expect(indexHtml).toMatch(/value="doubao">\/mcp\/doubao</);
     expect(indexHtml).toMatch(/value="cursor">\/mcp\/cursor</);
     expect(indexHtml).not.toMatch(/\/mcp\/cursor_ide/);
   });
@@ -444,6 +448,20 @@ describe('Settings MCP panel actions', () => {
     expectNoAuthHeaders(serverBlockText());
     expect(serverBlockText()).not.toContain(LIVE_HANDLE);
     expect(invokedNames()).not.toContain('issue_cursor_ide_ticket');
+
+    for (const channel of ['workbuddy', 'doubao']) {
+      select.value = channel;
+      select.dispatchEvent(new Event('change'));
+      await vi.waitFor(() =>
+        expect(api.invoke).toHaveBeenCalledWith('get_mcp_ticket_view', { channel }),
+      );
+      expect(JSON.parse(serverBlockText())).toEqual({
+        url: `http://127.0.0.1:${MCP_PORT}/mcp/${channel}`,
+      });
+      expect(document.getElementById('settings-mcp-tickets-ide').hidden).toBe(false);
+      expectNoAuthHeaders(serverBlockText());
+      expect(serverBlockText()).not.toContain(LIVE_HANDLE);
+    }
   });
 
   it('spark ticket is in the channel list and never expire the built-in ticket', async () => {

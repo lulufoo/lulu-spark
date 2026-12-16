@@ -1,6 +1,6 @@
 import { store } from '../../state/settings/store.ts';
 
-const IDE_CHANNELS = ['cursor', 'codex', 'claude', 'zcode'] as const;
+const IDE_CHANNELS = ['cursor', 'codex', 'claude', 'zcode', 'workbuddy', 'doubao'] as const;
 
 export function ideServerUrl(channel: string) {
   const path = IDE_CHANNELS.includes(channel as (typeof IDE_CHANNELS)[number])
