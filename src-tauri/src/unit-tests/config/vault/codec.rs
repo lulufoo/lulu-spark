@@ -154,10 +154,14 @@ fn ide_slots_round_trip_independently() {
     vault.set_mcp_slot("codex", Some(live_ticket("x")));
     vault.set_mcp_slot("claude", Some(live_ticket("l")));
     vault.set_mcp_slot("zcode", Some(live_ticket("z")));
+    vault.set_mcp_slot("workbuddy", Some(live_ticket("w")));
+    vault.set_mcp_slot("doubao", Some(live_ticket("d")));
     assert_eq!(vault.mcp_slot("cursor").map(|t| t.handle.as_str()), Some("c"));
     assert_eq!(vault.mcp_slot("codex").map(|t| t.handle.as_str()), Some("x"));
     assert_eq!(vault.mcp_slot("claude").map(|t| t.handle.as_str()), Some("l"));
     assert_eq!(vault.mcp_slot("zcode").map(|t| t.handle.as_str()), Some("z"));
+    assert_eq!(vault.mcp_slot("workbuddy").map(|t| t.handle.as_str()), Some("w"));
+    assert_eq!(vault.mcp_slot("doubao").map(|t| t.handle.as_str()), Some("d"));
     let json = vault_to_json(&vault).expect("json");
     let parsed = vault_from_json(&json).expect("from json");
     assert_eq!(parsed, vault);

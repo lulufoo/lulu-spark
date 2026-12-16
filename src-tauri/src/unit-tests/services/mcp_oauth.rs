@@ -6,6 +6,8 @@ fn reset_slots() {
     revoke_for_slot(Slot::Codex).expect("revoke codex");
     revoke_for_slot(Slot::Claude).expect("revoke claude");
     revoke_for_slot(Slot::Zcode).expect("revoke zcode");
+    revoke_for_slot(Slot::Workbuddy).expect("revoke workbuddy");
+    revoke_for_slot(Slot::Doubao).expect("revoke doubao");
     revoke_for_slot(Slot::Spark).expect("revoke spark");
 }
 
@@ -209,10 +211,14 @@ fn unknown_slot_name_is_slot_unknown() {
     assert_eq!(Slot::parse("codex"), Ok(Slot::Codex));
     assert_eq!(Slot::parse("claude"), Ok(Slot::Claude));
     assert_eq!(Slot::parse("zcode"), Ok(Slot::Zcode));
+    assert_eq!(Slot::parse("workbuddy"), Ok(Slot::Workbuddy));
+    assert_eq!(Slot::parse("doubao"), Ok(Slot::Doubao));
     assert_eq!(Slot::CursorIde.as_str(), "cursor");
     assert_eq!(Slot::Codex.as_str(), "codex");
     assert_eq!(Slot::Claude.as_str(), "claude");
     assert_eq!(Slot::Zcode.as_str(), "zcode");
+    assert_eq!(Slot::Workbuddy.as_str(), "workbuddy");
+    assert_eq!(Slot::Doubao.as_str(), "doubao");
 }
 
 #[test]
@@ -397,18 +403,28 @@ fn ide_slots_hold_independent_tickets() {
     let codex = issue_for_slot(Slot::Codex).expect("codex");
     let claude = issue_for_slot(Slot::Claude).expect("claude");
     let zcode = issue_for_slot(Slot::Zcode).expect("zcode");
+    let workbuddy = issue_for_slot(Slot::Workbuddy).expect("workbuddy");
+    let doubao = issue_for_slot(Slot::Doubao).expect("doubao");
     assert_ne!(cursor, codex);
     assert_ne!(cursor, claude);
     assert_ne!(cursor, zcode);
+    assert_ne!(cursor, workbuddy);
+    assert_ne!(cursor, doubao);
     assert_ne!(codex, claude);
     assert_ne!(claude, zcode);
+    assert_ne!(workbuddy, doubao);
     verify_for_slot(Slot::CursorIde, cursor.clone()).expect("cursor");
     verify_for_slot(Slot::Codex, codex.clone()).expect("codex");
     verify_for_slot(Slot::Claude, claude.clone()).expect("claude");
     verify_for_slot(Slot::Zcode, zcode.clone()).expect("zcode");
-    let view = ticket_view("zcode").expect("zcode view");
-    assert_eq!(view["channel"], "zcode");
-    assert_eq!(view["handle"], zcode.as_str());
+    verify_for_slot(Slot::Workbuddy, workbuddy.clone()).expect("workbuddy");
+    verify_for_slot(Slot::Doubao, doubao.clone()).expect("doubao");
+    let view = ticket_view("workbuddy").expect("workbuddy view");
+    assert_eq!(view["channel"], "workbuddy");
+    assert_eq!(view["handle"], workbuddy.as_str());
+    let doubao_view = ticket_view("doubao").expect("doubao view");
+    assert_eq!(doubao_view["channel"], "doubao");
+    assert_eq!(doubao_view["handle"], doubao.as_str());
     assert_eq!(
         verify_for_slot(Slot::Codex, cursor.clone()).expect_err("cross"),
         OAuthError::rejected
@@ -423,6 +439,14 @@ fn ide_slots_hold_independent_tickets() {
     );
     assert_eq!(
         verify_for_slot(Slot::CursorIde, zcode).expect_err("cross"),
+        OAuthError::rejected
+    );
+    assert_eq!(
+        verify_for_slot(Slot::Doubao, workbuddy).expect_err("cross"),
+        OAuthError::rejected
+    );
+    assert_eq!(
+        verify_for_slot(Slot::Workbuddy, doubao).expect_err("cross"),
         OAuthError::rejected
     );
 }

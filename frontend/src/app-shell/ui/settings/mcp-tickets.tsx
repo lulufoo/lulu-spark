@@ -8,6 +8,8 @@ export function McpTicketsHost() {
           <option value="codex">Codex</option>
           <option value="claude">Claude</option>
           <option value="zcode">ZCode</option>
+          <option value="workbuddy">WorkBuddy</option>
+          <option value="doubao">Doubao</option>
           <option value="spark">Spark</option>
           <option value="mobile">Mobile</option>
         </select>

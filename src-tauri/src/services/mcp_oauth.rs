@@ -14,6 +14,8 @@ pub enum Slot {
     Codex,
     Claude,
     Zcode,
+    Workbuddy,
+    Doubao,
 }
 
 impl Slot {
@@ -24,6 +26,8 @@ impl Slot {
             Slot::Codex => "codex",
             Slot::Claude => "claude",
             Slot::Zcode => "zcode",
+            Slot::Workbuddy => "workbuddy",
+            Slot::Doubao => "doubao",
         }
     }
 
@@ -34,6 +38,8 @@ impl Slot {
             "codex" => Ok(Slot::Codex),
             "claude" => Ok(Slot::Claude),
             "zcode" => Ok(Slot::Zcode),
+            "workbuddy" => Ok(Slot::Workbuddy),
+            "doubao" => Ok(Slot::Doubao),
             _ => Err(OAuthError::slot_unknown),
         }
     }
@@ -41,7 +47,12 @@ impl Slot {
     pub fn is_ide(self) -> bool {
         matches!(
             self,
-            Slot::CursorIde | Slot::Codex | Slot::Claude | Slot::Zcode
+            Slot::CursorIde
+                | Slot::Codex
+                | Slot::Claude
+                | Slot::Zcode
+                | Slot::Workbuddy
+                | Slot::Doubao
         )
     }
 }
@@ -250,7 +261,7 @@ pub fn token_hint(secret: &str) -> String {
 pub fn ticket_view(channel: &str) -> Result<Value, OAuthError> {
     match channel {
         "spark" => slot_ticket_view(Slot::Spark, false),
-        "cursor" | "cursor_ide" | "codex" | "claude" | "zcode" => {
+        "cursor" | "cursor_ide" | "codex" | "claude" | "zcode" | "workbuddy" | "doubao" => {
             let slot = Slot::parse(channel)?;
             let mut value = slot_ticket_view(slot, true)?;
             value["channel"] = json!(channel);
