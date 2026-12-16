@@ -56,6 +56,7 @@ fn issue_code_stores_challenge_and_token_exchanges_with_pkce() {
     .expect("vault ticket");
     let body = token_body(&grant);
     assert_eq!(body["token_type"], "Bearer");
+    assert_eq!(body["expires_in"], crate::services::auth::ACCESS_TOKEN_TTL_SECS);
     assert!(body.get("refresh_token").is_none());
 }
 
